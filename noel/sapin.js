@@ -89,10 +89,17 @@
   const canPost=()=>isDemo
     ? demoRows.length<SLOT_COUNT
     : !!user&&Date.now()>=SEASON_OPEN&&readyToPost&&!hasPlaced&&totalUsed<SLOT_COUNT&&location.protocol!=='file:';
+  // Les modèles sont consultables sans connexion ; seul le dépôt du message est bloqué.
+  function setPostingEnabled(enabled){
+    fieldset.disabled=false;
+    form.elements.message.disabled=!enabled;
+    form.elements.anonymous.disabled=!enabled;
+    form.querySelector('[data-tree-submit]').disabled=!enabled;
+  }
   function updateAuthState(){
     if(isDemo){
       signin.hidden=true;
-      fieldset.disabled=!canPost();
+      setPostingEnabled(canPost());
       setStatus(demoRows.length>=SLOT_COUNT
         ? 'Les 40 places sont occupées. Efface les essais pour recommencer.'
         : 'Aperçu interactif : '+demoRows.length+' / 40 boules. Aucun message n’est envoyé.');
@@ -100,7 +107,7 @@
     }
     const signed=!!user;
     signin.hidden=signed;
-    fieldset.disabled=!canPost();
+    setPostingEnabled(canPost());
     if(signed&&hasPlaced)setStatus('Ta décoration est déjà accrochée au sapin. Merci pour ta participation.');
     else if(totalUsed>=SLOT_COUNT)setStatus('Le sapin est complet : les 40 emplacements sont réservés.');
     else if(signed&&!readyToPost)setStatus('Publication indisponible : service sécurisé à vérifier dans l’administration.');
