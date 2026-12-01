@@ -15,11 +15,16 @@
   <link rel="stylesheet" href="v5.1.css">
   <link rel="stylesheet" href="v5.2-redesign.css">
   <link rel="stylesheet" href="v5.2-final.css">
+  <link rel="stylesheet" href="noel/sapin.css">
 </head>
 <body data-page="home">
 <header class="topbar" id="top">
   <a class="brand" href=""><span class="brand-mark">H</span><span class="brand-name">HALARYK</span></a>
-  <div class="v52-header-socials" data-social-target="header" aria-label="Réseaux sociaux"></div>
+  <div class="v52-header-socials" data-social-target="header" aria-label="Réseaux sociaux">
+    <a class="v52-social-icon" href="https://www.twitch.tv/halaryk" target="_blank" rel="noopener noreferrer" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h17v12l-5 5h-4l-3 3v-3H4V3Zm2 2v13h5v2l2-2h3l3-3V5H6Zm4 3h2v6h-2V8Zm5 0h2v6h-2V8Z"/></svg></a>
+    <a class="v52-social-icon" href="https://www.instagram.com/halaryk_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.8" r="1"/></svg></a>
+    <a class="v52-social-icon" href="https://discord.gg/yCQjxRh6MV" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 5.6A14.4 14.4 0 0 1 10 5l.5 1a11 11 0 0 1 3 0l.5-1c1 .1 1.9.3 2.8.6 2 2.7 2.5 5.3 2.2 7.9-1.2 1-2.4 1.6-3.7 2l-.9-1.2c.7-.3 1.3-.6 1.9-1.1-.2.1-.4.2-.6.3-2.4 1.1-5 1.1-7.4 0l-.6-.3c.6.5 1.2.8 1.9 1.1l-.9 1.2a12.8 12.8 0 0 1-3.7-2c-.3-2.6.2-5.2 2.3-7.9ZM9.4 11c0 1 .6 1.8 1.4 1.8.8 0 1.4-.8 1.4-1.8s-.6-1.8-1.4-1.8c-.8 0-1.4.8-1.4 1.8Zm4.4 0c0 1 .6 1.8 1.4 1.8.8 0 1.4-.8 1.4-1.8Z"/></svg></a>
+  </div>
   <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">Ouvrir le menu</span></button>
   <nav id="main-nav" class="nav"><a class="active" href="">Accueil</a><a href="evenements/">Événements</a><a href="contenu/">Contenu</a><a href="communaute/">Communauté</a><a href="infos/">Infos</a></nav>
   <div class="auth-slot"><button id="login-button" class="auth-button" type="button">Connexion Twitch</button><button id="user-button" class="user-chip hidden" type="button"><img id="user-avatar" alt=""><span id="user-name"></span></button><div id="user-menu" class="user-menu hidden"><a id="admin-link" class="hidden" href="admin/">Administration</a><button id="logout-button" type="button">Déconnexion</button></div></div>
@@ -37,11 +42,67 @@
     <p class="hero-schedule">Lundi & mercredi : horaires variables · Dimanche : 20h30</p>
   </div>
 </section>
-<section class="section home-event-section v52-home-event-section" aria-label="Événement à la une">
-  <div class="section-shell reveal"><div id="home-feature-event" class="home-feature-event"><div class="empty-state"><strong>Chargement de l’événement…</strong></div></div></div>
+<section class="section home-event-section v52-home-event-section halaryk-tree decor-left" id="sapin-communautaire" data-christmas-root>
+  <div class="section-shell">
+    <div class="section-heading halaryk-tree-heading">
+      <span class="section-number" aria-hidden="true">✦</span>
+      <div><p class="eyebrow">NOËL 2026 · COMMUNAUTÉ</p><h2>Le sapin communautaire</h2></div>
+    </div>
+    <div class="halaryk-tree-layout">
+      <div class="halaryk-tree-scene" data-tree-stage role="region" aria-label="Sapin de Noël communautaire interactif">
+        <div class="halaryk-tree-fallback" data-tree-fallback aria-label="Sapin de Noël illuminé">
+          <div class="halaryk-tree-fallback-figure">
+            <div class="halaryk-tree-fallback-photo" role="img" aria-label="Sapin vert réaliste avec guirlandes lumineuses et cadeaux au pied"></div>
+            <div class="halaryk-tree-fallback-ornaments" data-tree-fallback-ornaments></div>
+          </div>
+        </div>
+        
+        </div>
+      <aside class="halaryk-tree-panel" aria-label="Décorer le sapin">
+        <p class="eyebrow">UNE BOULE, UNE PENSÉE</p>
+        <h3>Laisse un mot<br>dans notre sapin.</h3>
+        <p class="halaryk-tree-intro">Un souvenir de ton année, un rêve, un souhait pour les autres… Choisis une décoration et accroche ton message au sapin.</p>
+        <form data-tree-form autocomplete="off">
+          <fieldset data-tree-fieldset disabled>
+            <legend>Choisir une décoration</legend>
+            <div class="halaryk-tree-model-heading">
+              <p>LA COLLECTION DE NOËL</p>
+              <div class="halaryk-tree-model-nav">
+                <button type="button" data-tree-model-prev aria-label="Modèles précédents">‹</button>
+                <button type="button" data-tree-model-next aria-label="Modèles suivants">›</button>
+              </div>
+            </div>
+            <div class="halaryk-tree-models" data-tree-models aria-label="Dix modèles de décorations"></div>
+            <div class="halaryk-tree-selection-preview" aria-live="polite">
+              <span class="halaryk-tree-selection-ornament" data-tree-preview-ornament aria-hidden="true"></span>
+              <span>
+                <small>TA DÉCORATION</small>
+                <strong data-tree-preview-label>Herbier sous verre</strong>
+                <p data-tree-preview-description>Fleurs séchées et feuillage délicat dans un globe translucide.</p>
+              </span>
+            </div>
+            <label for="tree-christmas-message">Ton message <span class="halaryk-tree-charcount" data-tree-chars>0 / 180</span></label>
+            <textarea id="tree-christmas-message" name="message" maxlength="180" rows="4" required placeholder="Une pensée, un vœu, un souvenir…"></textarea>
+            <label class="halaryk-tree-check"><input type="checkbox" name="anonymous"> Publier anonymement</label>
+            <button class="button button-primary" type="submit" data-tree-submit>Accrocher ma boule</button>
+          </fieldset>
+        </form>
+        <div class="halaryk-tree-signin" data-tree-signin>
+          <p>Connecte-toi avec Twitch pour déposer une boule. Les messages restent visibles par tous les visiteurs.</p>
+          <button class="button button-ghost" type="button" data-tree-login>Connexion Twitch</button>
+        </div>
+        <p class="halaryk-tree-feedback" data-tree-feedback role="status" aria-live="polite">Une boule par compte Twitch · Ouverture le 1er décembre.</p>
+      </aside>
+    </div>
+  </div>
 </section>
+<div class="halaryk-tree-chat-bubble" data-tree-message-bubble hidden role="status" aria-live="polite">
+  <div class="halaryk-tree-chat-top"><span data-tree-message-author>Anonyme</span><button class="halaryk-tree-chat-close" type="button" data-tree-close aria-label="Fermer le message">×</button></div>
+  <p data-tree-message-text></p>
+</div>
 <footer class="footer"><div class="footer-decor"></div><div class="footer-content"><span class="brand-mark footer-mark">H</span><strong>HALARYK</strong><span>Streamer Twitch français</span><a href="#top">Retour en haut ↑</a></div></footer>
 </main>
 <script type="module" src="app.js"></script>
 <script type="module" src="events.js"></script>
+<script defer src="noel/sapin.js"></script>
 </body></html>

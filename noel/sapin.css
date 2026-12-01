@@ -1,0 +1,274 @@
+/* HALARYK — Noël 2026. Uniquement la nouvelle section de l'accueil. */
+.halaryk-tree{padding-top:clamp(44px,5vw,76px)!important;padding-bottom:clamp(54px,6vw,98px)!important;min-height:0!important}
+.halaryk-tree .section-shell{width:min(1430px,100%)}
+.halaryk-tree .halaryk-tree-heading{margin-bottom:12px}
+.halaryk-tree .halaryk-tree-heading h2{color:var(--text)}
+.halaryk-tree-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,385px);align-items:center;gap:clamp(10px,2vw,36px)}
+.halaryk-tree-scene{position:relative;width:100%;min-width:0;height:clamp(520px,68vw,790px);background:transparent;isolation:isolate}
+.halaryk-tree-panel{position:relative;z-index:2;padding:clamp(24px,3vw,38px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(16,10,10,.96),rgba(5,4,4,.94));box-shadow:var(--shadow)}
+.halaryk-tree-panel h3{margin:8px 0 15px;color:var(--text);font:600 clamp(31px,3.2vw,45px)/.99 var(--serif)}
+.halaryk-tree-panel .halaryk-tree-intro{margin:0 0 22px;color:var(--muted);font:500 16px/1.5 var(--serif)}
+.halaryk-tree-panel form{margin:0}
+.halaryk-tree-panel fieldset{margin:0;padding:0;border:0;min-width:0}
+.halaryk-tree-panel legend{margin:0 0 8px;color:var(--gold-light);font:600 10px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase}
+.halaryk-tree-swatches{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;padding:5px 2px 10px;scroll-snap-type:x proximity}
+.halaryk-tree-swatch{flex:0 0 62px;min-height:74px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;scroll-snap-align:start;border:1px solid var(--line);background:rgba(8,7,7,.65);color:var(--muted);cursor:pointer;font:500 9px/1.15 var(--sans)}
+.halaryk-tree-swatch[aria-pressed=true]{background:rgba(111,20,20,.26);border-color:var(--gold)}
+.halaryk-tree-swatch:disabled{cursor:not-allowed}
+.halaryk-tree-swatch .sample-ball{position:relative;display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset -7px -6px 9px rgba(0,0,0,.6),inset 6px 5px 8px rgba(255,255,255,.45)}
+.halaryk-tree-swatch .sample-ball:before{content:"";position:absolute;top:-4px;left:11px;width:8px;height:6px;background:linear-gradient(#bca881,#5d472c);border-radius:1px}
+.halaryk-tree-panel form label:not(.halaryk-tree-check){display:block;margin:15px 0 8px;color:var(--gold-light);font:600 10px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.halaryk-tree-charcount{float:right;color:var(--dim);font-weight:400;letter-spacing:0;text-transform:none}
+.halaryk-tree-panel textarea{width:100%;min-height:94px;padding:12px;resize:vertical;border:1px solid var(--line);border-radius:0;background:rgba(4,3,3,.9);color:var(--text);font:400 13px/1.5 var(--sans)}
+.halaryk-tree-panel textarea:focus-visible{outline:1px solid var(--gold)}
+.halaryk-tree-panel textarea::placeholder{color:var(--dim)}
+.halaryk-tree-check{display:flex;align-items:center;gap:10px;margin:15px 0 19px;color:var(--muted);font-size:12px;line-height:1.4}
+.halaryk-tree-check input{accent-color:var(--red);width:15px;height:15px}
+.halaryk-tree-panel button[type=submit]{width:100%;justify-content:center;cursor:pointer}
+.halaryk-tree-panel fieldset:disabled button[type=submit]{cursor:not-allowed;opacity:.43}
+.halaryk-tree-panel fieldset:disabled textarea{opacity:.55}
+.halaryk-tree-signin{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.halaryk-tree-signin p{margin:0 0 13px;color:var(--muted);font:400 12px/1.6 var(--sans)}
+.halaryk-tree-signin .button{width:100%;justify-content:center}
+.halaryk-tree-signin[hidden],.halaryk-tree-message[hidden]{display:none!important}
+.halaryk-tree-feedback{min-height:18px;margin:13px 0 0;color:var(--dim);font:400 11px/1.55 var(--sans)}
+.halaryk-tree-feedback.is-error{color:#dcb6a9}
+.halaryk-tree-message{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.80);backdrop-filter:blur(7px)}
+.halaryk-tree-message-card{position:relative;width:min(540px,100%);padding:clamp(25px,4vw,44px);border:1px solid var(--line-strong);background:linear-gradient(140deg,#170f0e,#070505);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.halaryk-tree-message-card h3{margin:8px 0 17px;font:600 36px/1.05 var(--serif)}
+.halaryk-tree-message-card [data-tree-message-text]{margin:0 0 16px;color:var(--text);font:500 21px/1.48 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.halaryk-tree-message-card small{color:var(--gold-light);font-size:12px}
+.halaryk-tree-close{position:absolute;right:13px;top:12px;border:0;background:none;color:var(--text);font-size:26px;cursor:pointer}
+@media(max-width:900px){.halaryk-tree-layout{grid-template-columns:minmax(0,1fr) 330px;gap:12px}.halaryk-tree-scene{height:580px}.halaryk-tree-panel{padding:24px}}
+@media(max-width:700px){.halaryk-tree-layout{display:flex;flex-direction:column;gap:0}.halaryk-tree-scene{height:min(102vw,590px);min-height:340px}.halaryk-tree-panel{width:min(440px,100%);margin-top:0}.halaryk-tree .halaryk-tree-heading{margin-bottom:3px}.halaryk-tree-panel h3{font-size:37px}}
+@media(prefers-reduced-motion:reduce){.halaryk-tree-swatch{scroll-behavior:auto}}
+
+
+/* Noël — version grand sapin collé à gauche, sur écran de bureau uniquement.
+   Le titre reste aligné sur le site ; seule la scène du sapin devient pleine largeur. */
+@media (min-width: 901px) {
+  .halaryk-tree { overflow-x: clip; }
+  .halaryk-tree-layout {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    padding: 0 clamp(35px, 5vw, 100px) 0 0;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) clamp(435px, 30vw, 525px);
+    column-gap: clamp(20px, 2.7vw, 54px);
+    align-items: center;
+  }
+  .halaryk-tree-scene {
+    height: clamp(860px, 82vw, 1510px);
+    overflow: visible;
+  }
+  .halaryk-tree-fallback { justify-content: flex-start; }
+  .halaryk-tree-fallback-figure {
+    height: 100%;
+    max-width: none;
+    flex: none;
+    margin-left: clamp(-94px, -4.5vw, -52px);
+  }
+  .halaryk-tree-panel {
+    align-self: center;
+    justify-self: end;
+    width: clamp(435px, 30vw, 525px);
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+@media (min-width: 901px) and (max-width: 1319px) {
+  .halaryk-tree-scene { height: min(78vw, 1100px); }
+  .halaryk-tree-layout {
+    column-gap: 14px;
+    padding-right: clamp(20px, 3vw, 38px);
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 32vw, 425px);
+  }
+  .halaryk-tree-panel { width: clamp(360px, 32vw, 425px); }
+}
+@media (max-width: 900px) {
+  .halaryk-tree-scene { height: min(110vw, 710px); }
+  .halaryk-tree-fallback { justify-content: center; }
+  .halaryk-tree-fallback-figure { height: 100%; }
+}
+
+/* Sapin fixe photoréaliste avec boules interactives. */
+.halaryk-tree-fallback{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.halaryk-tree-fallback-figure{position:relative;height:97%;max-width:100%;aspect-ratio:680/914}
+.halaryk-tree-fallback-photo{position:absolute;inset:0;background-image:url("assets/sapin-realiste.webp");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.halaryk-tree-fallback-ornaments{position:absolute;inset:0;pointer-events:none}
+.halaryk-tree-fallback-ornament{position:absolute;z-index:2;transform:translate(-50%,-50%);width:28px;height:34px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto}
+.halaryk-tree-fallback-ornament:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px}
+.halaryk-tree-fallback-ornament .bauble{position:relative;display:block;width:26px;height:26px;border-radius:50%;background:var(--ornament-color);box-shadow:inset -7px -7px 10px rgba(0,0,0,.58),inset 5px 5px 8px rgba(255,255,255,.45),0 2px 7px rgba(0,0,0,.68)}
+.halaryk-tree-fallback-ornament .bauble:before{content:"";position:absolute;top:-5px;left:10px;width:7px;height:7px;border-radius:2px 2px 0 0;background:#bea16e}
+@media(max-width:700px){
+  .halaryk-tree-fallback-figure{height:98%}
+  .halaryk-tree-fallback-ornament{width:23px;height:27px}
+  .halaryk-tree-fallback-ornament .bauble{width:22px;height:22px}
+  .halaryk-tree-fallback-ornament .bauble:before{left:8px}
+}
+
+/* Priorité à l'alignement sur le bord gauche, après les règles génériques. */
+@media (min-width: 901px) {
+  .halaryk-tree .halaryk-tree-fallback { justify-content: flex-start; }
+}
+
+/* Décoration communautaire : apparition à sa position définitive,
+   puis retrait en profondeur (dézoom), sur le sapin 2D existant. */
+.halaryk-tree-fallback-ornament{
+  width:clamp(32px,3vw,43px);
+  height:clamp(32px,3vw,43px);
+  display:grid;
+  place-items:center;
+  transition:filter .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.halaryk-tree-fallback-ornament .bauble{
+  width:clamp(25px,2.25vw,33px);
+  height:clamp(25px,2.25vw,33px);
+  transform-origin:center;
+  backface-visibility:hidden;
+}
+.halaryk-tree-fallback-ornament:hover .bauble{filter:brightness(1.2)}
+.halaryk-tree-fallback-ornament.is-landing{z-index:10}
+.halaryk-tree-fallback-ornament.is-landing .bauble{
+  animation:halaryk-bauble-landing .78s cubic-bezier(.17,.82,.27,1) both;
+  pointer-events:none;
+}
+@keyframes halaryk-bauble-landing{
+  0%{opacity:0;transform:scale(3.5);filter:blur(2.1px) brightness(1.5)}
+  12%{opacity:1;filter:blur(1.4px) brightness(1.45)}
+  68%{opacity:1;filter:blur(0) brightness(1.1)}
+  100%{opacity:1;transform:scale(1);filter:blur(0) brightness(1)}
+}
+.halaryk-tree-demo-actions{
+  display:flex;flex-wrap:wrap;gap:9px;margin-top:15px;padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.halaryk-tree-demo-actions .button{
+  flex:1;min-width:145px;justify-content:center;font-size:11px;
+  cursor:pointer;
+}
+.halaryk-tree-demo-badge{
+  flex:0 0 100%;
+  color:var(--gold-light);margin:0 0 7px;
+  font:600 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.11em;
+}
+@media(max-width:700px){
+  .halaryk-tree-fallback-ornament{width:32px;height:32px}
+  .halaryk-tree-fallback-ornament .bauble{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .halaryk-tree-fallback-ornament.is-landing .bauble{animation:none}
+}
+
+
+/* Collection de dix boules illustrées de manière vectorielle, non des pastilles recolorées. */
+.halaryk-tree-model-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+.halaryk-tree-model-heading p{margin:0;color:var(--gold-light);font:600 10px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase}
+.halaryk-tree-model-nav{display:flex;gap:5px}
+.halaryk-tree-model-nav button{width:32px;height:30px;border:1px solid var(--line);background:rgba(25,15,15,.7);color:var(--gold-light);cursor:pointer;font-size:20px;line-height:1}
+.halaryk-tree-models{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;scroll-snap-type:x proximity;padding:5px 2px 12px}
+.halaryk-tree-model-option{flex:0 0 103px;min-height:139px;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-start;border:1px solid var(--line);background:rgba(11,9,9,.76);color:var(--muted);cursor:pointer;scroll-snap-align:start;padding:6px 4px;text-align:center}
+.halaryk-tree-model-option-image{display:block;width:71px;height:85px}
+.halaryk-tree-model-option-image svg,.halaryk-tree-selection-ornament svg,.halaryk-tree-model-orb svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
+.halaryk-tree-model-option-title{font:500 10px/1.3 var(--sans);max-width:100%}
+.halaryk-tree-model-option[aria-pressed=true]{border-color:var(--gold);background:rgba(111,20,20,.25);color:var(--text)}
+.halaryk-tree-model-option:hover{border-color:var(--gold-light)}
+.halaryk-tree-model-option:focus-visible,.halaryk-tree-model-nav button:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.halaryk-tree-selection-preview{display:flex;align-items:center;gap:16px;padding:12px 14px;margin:12px 0 20px;border:1px solid rgba(183,147,100,.23);background:linear-gradient(125deg,rgba(27,19,16,.7),rgba(11,9,9,.7));min-height:118px}
+.halaryk-tree-selection-ornament{display:block;flex:0 0 95px;width:95px;height:101px}
+.halaryk-tree-selection-preview small{display:block;margin-bottom:5px;font:600 9px/1.4 var(--sans);letter-spacing:.13em;color:var(--gold-light)}
+.halaryk-tree-selection-preview strong{display:block;margin-bottom:4px;font:600 21px/1.15 var(--serif);color:var(--text)}
+.halaryk-tree-selection-preview p{margin:0;font:400 11px/1.45 var(--sans);color:var(--muted)}
+.halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{display:block;width:clamp(29px,2.5vw,37px);height:clamp(34px,2.9vw,44px);border-radius:0;background:transparent;box-shadow:none}
+.halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb:before{content:none}
+@media(max-width:700px){.halaryk-tree-model-option{flex-basis:96px}.halaryk-tree-selection-ornament{flex-basis:78px;width:78px;height:91px}.halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{width:25px;height:31px}}
+@media(prefers-reduced-motion:reduce){.halaryk-tree-models{scroll-behavior:auto}}
+
+/* Boules plus grandes d'environ 22 %, rendu premium : sélection et sapin. */
+.halaryk-tree-fallback-ornament{width:clamp(42px,3.5vw,55px);height:clamp(47px,4.1vw,63px)}
+.halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{
+  width:clamp(36px,3.05vw,47px);height:clamp(43px,3.6vw,57px);
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.65));
+}
+.halaryk-tree-model-option{flex-basis:113px;min-height:148px}
+.halaryk-tree-model-option-image{width:82px;height:101px}
+.halaryk-tree-selection-ornament{width:106px;height:120px;flex-basis:106px}
+.halaryk-tree-selection-preview{min-height:143px}
+@media(max-width:700px){
+  .halaryk-tree-fallback-ornament{width:37px;height:43px}
+  .halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{width:30px;height:38px}
+  .halaryk-tree-model-option{flex-basis:99px}
+  .halaryk-tree-model-option-image{width:73px;height:88px}
+  .halaryk-tree-selection-ornament{width:82px;height:97px;flex-basis:82px}
+}
+
+/* La même image WebP 512px par boule, pas d'atlas ni de zoom sur une miniature. */
+.halaryk-tree-ornament-photo{
+  display:block;width:100%;height:100%;
+  background-size:contain;background-position:center center;
+  background-repeat:no-repeat;background-color:transparent;
+}
+.halaryk-tree-ornament-photo[data-model="herbier"]{background-image:url("assets/ornaments/herbier.webp")}
+.halaryk-tree-ornament-photo[data-model="celeste"]{background-image:url("assets/ornaments/celeste.webp")}
+.halaryk-tree-ornament-photo[data-model="ancien"]{background-image:url("assets/ornaments/ancien.webp")}
+.halaryk-tree-ornament-photo[data-model="monde"]{background-image:url("assets/ornaments/monde.webp")}
+.halaryk-tree-ornament-photo[data-model="baroque"]{background-image:url("assets/ornaments/baroque.webp")}
+.halaryk-tree-ornament-photo[data-model="velours"]{background-image:url("assets/ornaments/velours.webp")}
+.halaryk-tree-ornament-photo[data-model="tartan"]{background-image:url("assets/ornaments/tartan.webp")}
+.halaryk-tree-ornament-photo[data-model="roses"]{background-image:url("assets/ornaments/roses.webp")}
+.halaryk-tree-ornament-photo[data-model="oeuf"]{background-image:url("assets/ornaments/oeuf.webp")}
+.halaryk-tree-ornament-photo[data-model="maison"]{background-image:url("assets/ornaments/maison.webp")}
+.halaryk-tree-model-option-image,.halaryk-tree-selection-ornament{overflow:visible}
+.halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{overflow:visible;filter:none}
+.halaryk-tree-fallback-ornament .halaryk-tree-ornament-photo{filter:drop-shadow(0 1px 1px rgba(0,0,0,.58))}
+.halaryk-tree-fallback-ornament{width:clamp(48px,4vw,65px);height:clamp(53px,4.5vw,73px)}
+.halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{
+  width:clamp(46px,3.8vw,62px);height:clamp(50px,4.2vw,70px);
+}
+@media(max-width:700px){
+  .halaryk-tree-fallback-ornament{width:40px;height:47px}
+  .halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{width:36px;height:43px}
+}
+
+[data-tree-message-bubble][hidden]{display:none!important}
+/* Message de Noël : bulle discrète proche de la décoration sélectionnée. */
+.halaryk-tree-chat-bubble{position:fixed;z-index:9998;max-width:min(330px,calc(100vw - 24px));min-width:min(190px,calc(100vw - 24px));padding:12px 15px 13px;border:1px solid rgba(203,177,135,.51);border-radius:15px 15px 15px 4px;background:linear-gradient(145deg,rgba(42,28,26,.98),rgba(17,12,12,.98));box-shadow:0 12px 35px rgba(0,0,0,.66);color:var(--text);pointer-events:auto;animation:halaryk-chat-pop .16s ease-out both}
+.halaryk-tree-chat-top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--gold-light);font:600 11px/1.2 var(--sans)}
+.halaryk-tree-chat-bubble p{font:400 15px/1.52 var(--sans);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.halaryk-tree-chat-close{background:none;border:0;color:var(--muted);padding:0 2px;cursor:pointer;font-size:19px;line-height:1}
+@keyframes halaryk-chat-pop{from{opacity:0;transform:translateY(5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.halaryk-tree-chat-bubble{font-size:13px;min-width:170px}.halaryk-tree-chat-bubble p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.halaryk-tree-chat-bubble{animation:none}}
+
+/* Dernière vérification responsive : conserver le ratio photographique,
+   dimensionner les boules selon la largeur réelle du sapin sur mobile. */
+@media(max-width:700px){
+  .halaryk-tree-scene{
+    width:min(100%,500px);
+    max-width:500px;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:680/914;
+    margin-inline:auto;
+  }
+  .halaryk-tree-fallback{inset:0;width:100%;height:100%}
+  .halaryk-tree-fallback-figure{
+    width:100%;
+    max-width:none;
+    height:100%;
+    aspect-ratio:680/914;
+    margin:0;
+  }
+  .halaryk-tree-fallback-ornament{
+    width:clamp(26px,7vw,40px);
+    height:clamp(27px,7.5vw,42px);
+    touch-action:manipulation;
+  }
+  .halaryk-tree-fallback-ornament .bauble.halaryk-tree-model-orb{
+    width:clamp(20px,6vw,33px);
+    height:clamp(23px,6.7vw,37px);
+  }
+}
