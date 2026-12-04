@@ -126,7 +126,7 @@ async function bootCurated(){
   const ps=participants||[],byId=new Map(ps.map(p=>[p.id,p])),chapterById=new Map((chapters||[]).map(c=>[c.id,c]));
   const rows=entries||[];
   const docs=rows.filter(e=>DIPLO_TYPES.has(e.entry_type));
-  const sessionEvents=rows.filter(e=>["curated_session_vi","curated_session_vii","curated_session_viii","curated_session_ix","curated_session_x"].includes(e.source_type)&&e.world_date&&[6,7,8,9,10].includes(e.data?.session));
+  const sessionEvents=rows.filter(e=>["curated_session_vi","curated_session_vii","curated_session_viii","curated_session_ix","curated_session_x","curated_session_xi"].includes(e.source_type)&&e.world_date&&[6,7,8,9,10,11].includes(e.data?.session));
   const overrideMap=new Map();
   for(const e of rows){
     if(e.source_type!=="curated_override")continue;
