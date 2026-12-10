@@ -148,9 +148,25 @@ function renderSimilar(){
   const sims=currentSuggestionFeed.map(s=>({...s,score:similarity(title,s.title)})).filter(s=>s.score>=.34).sort((a,b)=>b.score-a.score).slice(0,3);if(!sims.length){box.classList.add("hidden");box.innerHTML="";return}
   box.innerHTML=`<strong>Suggestions similaires</strong>${sims.map(s=>`<div class="similar-suggestion"><span>${esc(s.title)} — 👍 ${s.vote_count||0}</span><button class="button button-ghost" type="button" data-support="${s.id}">Soutenir</button></div>`).join("")}`;box.classList.remove("hidden");$$('[data-support]',box).forEach(b=>b.onclick=()=>toggleVote(b.dataset.support))
 }
+async function loadHomeNotice(){
+  const box=$("#home-notice");if(!box||!supabase)return;
+  const {data,error}=await supabase.from("site_home_notice").select("message,enabled,expires_at").eq("id",1).maybeSingle();
+  const visible=!error&&data?.enabled&&data.message?.trim()&&(!data.expires_at||new Date(data.expires_at).getTime()>Date.now());
+  $("#home-notice-message").textContent=visible?data.message:"";
+  box.hidden=!visible;
+}
 async function loadPolls(){
-  if(!supabase)return;const{data,error}=await supabase.rpc("get_polls_feed"),feed=$("#polls-feed");if(error){feed.innerHTML=`<div class="empty-state">${esc(error.message)}</div>`;return}
-  const polls=data||[];if(!polls.length){feed.innerHTML=`<div class="empty-state"><strong>Aucun sondage actif</strong><p>Les prochains votes longue durée apparaîtront ici.</p></div>`;return}
+  const feed=$("#polls-feed"), home=$("#home-featured-polls");if(!supabase||!feed)return;
+  const{data,error}=await supabase.rpc("get_polls_feed");if(error){if(home){home.hidden=true;return}feed.innerHTML=`<div class="empty-state">${esc(error.message)}</div>`;return}
+  let polls=data||[];
+  if(home){
+    const {data:flags,error:flagError}=await supabase.from("polls").select("id").eq("featured_on_home",true).eq("is_active",true);
+    const ids=new Set((flags||[]).map(p=>p.id));
+    polls=flagError?[]:polls.filter(p=>ids.has(p.id)&&p.is_active&&(!p.ends_at||new Date(p.ends_at).getTime()>Date.now())&&(p.options||[]).length>=2);
+    home.hidden=!polls.length;
+    if(!polls.length){feed.replaceChildren();return}
+  }
+  if(!polls.length){feed.innerHTML=`<div class="empty-state"><strong>Aucun sondage actif</strong><p>Les prochains votes longue durée apparaîtront ici.</p></div>`;return}
   feed.innerHTML=polls.map(p=>{const type=p.allow_multiple?"checkbox":"radio",opts=p.options||[];return `<article class="poll-card" id="poll-${p.id}" data-poll-card="${p.id}"><div class="poll-title-row"><h3>${esc(p.title)}</h3><button class="share-link-button" data-share-poll="${p.id}" type="button">Copier le lien ↗</button></div>${p.description?`<p>${esc(p.description)}</p>`:""}<div class="poll-options">${opts.map(o=>{const pct=p.total_votes&&o.vote_count!=null?Math.round(o.vote_count/p.total_votes*100):0;return `<div class="poll-option">${p.results_visible?`<span class="poll-result-bar" style="width:${pct}%"></span>`:""}<label><input type="${type}" name="poll-${p.id}" value="${o.id}" ${o.selected?"checked":""}><span>${esc(o.label)}</span>${p.results_visible?`<span class="poll-result">${o.vote_count||0} · ${pct}%</span>`:""}</label></div>`}).join("")}</div><div class="poll-actions"><span>${p.ends_at?`Fin : ${fmtDate(p.ends_at)}`:"Sans date de fin"}</span><button class="button button-primary" data-poll="${p.id}" type="button">Voter</button></div></article>`}).join("");
   $$('[data-poll]').forEach(b=>b.onclick=()=>castPoll(b.dataset.poll));$$('[data-share-poll]').forEach(b=>b.onclick=()=>copyCabinetLink('sondage',b.dataset.sharePoll));applyPendingCabinetHighlight();
 }
@@ -159,7 +175,7 @@ async function castPoll(id){if(!session?.user)return signIn();const card=$(`[dat
 let pendingCabinetTarget=null;
 function cabinetHash(type,id=""){return `#cabinet/${type}${id?`/${id}`:""}`}
 async function copyText(text){try{await navigator.clipboard.writeText(text);toast("Lien copié.")}catch{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Lien copié.")}}
-function copyCabinetLink(type,id){copyText(`${location.origin}${location.pathname}${cabinetHash(type,id)}`)}
+function copyCabinetLink(type,id){const base=document.body.dataset.page==="home"?new URL("communaute/",location.href):new URL(location.pathname,location.origin);base.hash=cabinetHash(type,id);copyText(base.href)}
 function setCabinetTab(tab,{updateHash=true}={}){
   $$(".suggestion-tabs button").forEach(x=>x.classList.toggle("active",x.dataset.suggestionTab===tab));
   const ideas=tab==="ideas";$("#ideas-panel").classList.toggle("hidden",!ideas);$("#polls-panel").classList.toggle("hidden",ideas);
@@ -222,6 +238,6 @@ async function initBackend(){
   supabase=createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const{data}=await supabase.auth.getSession();session=data.session;await syncAuth();
   supabase.auth.onAuthStateChange(async(_e,s)=>{session=s;await syncAuth();const tasks=[];if($("#suggestions-feed"))tasks.push(loadSuggestions());if($("#polls-feed"))tasks.push(loadPolls());if($("#reputation"))tasks.push(loadReputation());await Promise.all(tasks)});
-  const tasks=[];if($("#live-card"))tasks.push(loadLive());if($("#library-grid"))tasks.push(loadLibrary());if($("#suggestions-feed"))tasks.push(loadSuggestions());if($("#polls-feed"))tasks.push(loadPolls());if($("#reputation"))tasks.push(loadReputation());if($("#collaborators-grid"))tasks.push(loadCollaborators());if($("#clips-grid"))tasks.push(loadClips());await Promise.all(tasks);if($("#suggestions"))await applyCabinetRoute()
+  const tasks=[];if($("#home-notice"))tasks.push(loadHomeNotice());if($("#live-card"))tasks.push(loadLive());if($("#library-grid"))tasks.push(loadLibrary());if($("#suggestions-feed"))tasks.push(loadSuggestions());if($("#polls-feed"))tasks.push(loadPolls());if($("#reputation"))tasks.push(loadReputation());if($("#collaborators-grid"))tasks.push(loadCollaborators());if($("#clips-grid"))tasks.push(loadClips());await Promise.all(tasks);if($("#suggestions"))await applyCabinetRoute()
 }
 redirectLegacyHash();initNavigation();initClips();initInteractions();initBackend();
