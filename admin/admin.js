@@ -166,7 +166,7 @@ async function boot() {
 }
 
 async function refreshAll() {
-  await Promise.all([loadStats(), loadSuggestions(), loadLibrary(), loadPolls(), loadReputation(), loadCollaborators(), loadClipsAdmin(), loadEventsAdmin(), loadChristmasAdmin()]);
+  await Promise.all([loadStats(), loadSuggestions(), loadLibrary(), loadPolls(), loadReputation(), loadCollaborators(), loadClipsAdmin(), loadEventsAdmin(), loadChristmasAdmin(), loadHomeNoticeAdmin()]);
 }
 
 async function loadStats() {
@@ -590,6 +590,32 @@ async function deleteGame(id) {
   }
 }
 
+async function loadHomeNoticeAdmin() {
+  const form = $("#home-notice-form");
+  if (!form) return;
+  const status = $("#home-notice-status"), button = $("button[type=submit]", form);
+  button.disabled = true;
+  const { data, error } = await supabase.from("site_home_notice").select("message,enabled,expires_at").eq("id",1).single();
+  if (error) { status.textContent = "Chargement impossible : " + error.message; return; }
+  $("#home-notice-text").value = data.message;
+  $("#home-notice-enabled").checked = data.enabled;
+  $("#home-notice-end").value = toLocalDateTime(data.expires_at);
+  status.textContent = data.enabled && (!data.expires_at || new Date(data.expires_at) > new Date()) ? "Message actuellement affiché." : "Message actuellement masqué.";
+  button.disabled = false;
+}
+async function saveHomeNotice(e) {
+  e.preventDefault();
+  const form = e.currentTarget, button = $("button[type=submit]", form);
+  const message = $("#home-notice-text").value.trim(), enabled = $("#home-notice-enabled").checked;
+  const end = $("#home-notice-end").value;
+  if (enabled && !message) return toast("Écris un message avant de l’activer.");
+  button.disabled = true;
+  const { error } = await supabase.from("site_home_notice").update({message,enabled,expires_at:end ? new Date(end).toISOString() : null}).eq("id",1).select("id").single();
+  if (error) { button.disabled = false; return toast(error.message); }
+  toast("Message d’accueil enregistré.");
+  await loadHomeNoticeAdmin();
+}
+
 async function createPoll(e) {
   e.preventDefault();
   const title = $("#poll-title").value.trim();
@@ -601,6 +627,7 @@ async function createPoll(e) {
     title,
     description,
     allow_multiple: $("#poll-multiple").checked,
+    featured_on_home: $("#poll-featured")?.checked || false,
     results_visibility: $("#poll-visibility").value,
     ends_at: endsAt,
     created_by: session.user.id
@@ -632,7 +659,10 @@ async function loadPolls() {
     return;
   }
 
-  const polls = Array.isArray(data) ? data : [];
+  const { data: flags, error: flagError } = await supabase.from("polls").select("id,featured_on_home");
+  if (flagError) { $("#admin-polls").textContent = "Impossible de charger les mises en avant : " + flagError.message; return; }
+  const featured = new Map((flags || []).map(p => [p.id, p.featured_on_home]));
+  const polls = (Array.isArray(data) ? data : []).map(p => ({...p, featured_on_home: featured.get(p.id) === true}));
   $("#admin-polls").innerHTML = polls.length ? polls.map(p => {
     const [stateLabel, stateClass] = pollState(p);
     const totalVoters = Number(p.total_voters || 0);
@@ -658,6 +688,7 @@ async function loadPolls() {
           <label>Fin<input class="poll-edit-end" type="datetime-local" value="${toLocalDateTime(p.ends_at)}"></label>
           <label class="check-row"><input class="poll-edit-multiple" type="checkbox" ${p.allow_multiple ? "checked" : ""}> Plusieurs réponses autorisées</label>
         </div>
+        <label class="check-row"><input class="poll-edit-featured" type="checkbox" ${p.featured_on_home ? "checked" : ""}> Mettre en avant sur la page d’accueil</label>
         <div class="poll-admin-options">
           <h3>Résultats et propositions</h3>
           ${options.map(o => {
@@ -694,12 +725,13 @@ async function savePoll(id) {
   const description = $(".poll-edit-description", item).value.trim() || null;
   const results_visibility = $(".poll-edit-visibility", item).value;
   const allow_multiple = $(".poll-edit-multiple", item).checked;
+  const featured_on_home = $(".poll-edit-featured", item).checked;
   const startValue = $(".poll-edit-start", item).value;
   const endValue = $(".poll-edit-end", item).value;
   const starts_at = startValue ? new Date(startValue).toISOString() : new Date().toISOString();
   const ends_at = endValue ? new Date(endValue).toISOString() : null;
 
-  const { error } = await supabase.from("polls").update({ title, description, results_visibility, allow_multiple, starts_at, ends_at }).eq("id", id);
+  const { error } = await supabase.from("polls").update({ title, description, results_visibility, allow_multiple, starts_at, ends_at, featured_on_home }).eq("id", id);
   if (error) return toast(error.message);
 
   const optionInputs = $$(".poll-admin-option", item);
@@ -1015,6 +1047,7 @@ document.addEventListener("keydown", e => {
   else if (!$("#game-add-modal").classList.contains("hidden")) closeGameModal();
 });
 $("#poll-form").addEventListener("submit", createPoll);
+$("#home-notice-form")?.addEventListener("submit", saveHomeNotice);
 $("#save-clips")?.addEventListener("click", saveClipsAdmin);
 $("#collaborator-form").addEventListener("submit", createCollaborator);
 
