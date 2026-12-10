@@ -16,6 +16,15 @@
   <link rel="stylesheet" href="v5.2-redesign.css">
   <link rel="stylesheet" href="v5.2-final.css">
   <link rel="stylesheet" href="noel/sapin.css">
+<style>
+#home-notice[hidden],#home-featured-polls[hidden]{display:none!important}
+.home-notice{display:flex;align-items:flex-start;gap:.65rem;max-width:38rem;margin:1.15rem auto 0;padding:.85rem 1.1rem;border:1px solid rgba(220,176,145,.45);border-radius:1rem;background:rgba(35,21,24,.93);color:#f3e8da;text-align:left;box-shadow:0 12px 32px #0005;font-size:.92rem;line-height:1.55}
+.home-notice-icon{flex:0 0 auto;font-weight:700;color:#e3b5a0;border:1px solid currentColor;border-radius:50%;width:1.25rem;height:1.25rem;line-height:1.15rem;text-align:center;margin-top:.15rem}
+#home-notice-message{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#home-featured-polls .section-shell{max-width:900px;margin-inline:auto}
+#home-featured-polls .polls-feed{display:grid;grid-template-columns:1fr;gap:1rem}
+#home-featured-polls .poll-card{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body data-page="home">
 <header class="topbar" id="top">
@@ -40,6 +49,13 @@
     <div id="live-card" class="live-card"><span id="live-dot" class="live-dot"></span><div><strong id="live-label">Statut Twitch</strong><span id="live-detail">Chargement du statut…</span></div></div>
     <div class="hero-actions"><a class="button button-primary" href="https://www.twitch.tv/halaryk" target="_blank" rel="noopener noreferrer">Regarder sur Twitch ↗</a><a class="button button-ghost" href="evenements/">Explorer le site</a></div>
     <p class="hero-schedule">Lundi & mercredi : horaires variables · Samedi : 20h30</p>
+    <aside id="home-notice" class="home-notice" hidden aria-label="Information de HALARYK"><span class="home-notice-icon" aria-hidden="true">i</span><span id="home-notice-message"></span></aside>
+  </div>
+</section>
+<section class="section decor-left" id="home-featured-polls" hidden aria-labelledby="home-polls-title">
+  <div class="section-shell">
+    <div class="section-heading"><span class="section-number" aria-hidden="true">✦</span><div><p class="eyebrow">À LA UNE · COMMUNAUTÉ</p><h2 id="home-polls-title">À vous de voter</h2></div></div>
+    <div class="polls-feed" id="polls-feed"></div>
   </div>
 </section>
 <section class="section home-event-section v52-home-event-section halaryk-tree decor-left" id="sapin-communautaire" data-christmas-root>
